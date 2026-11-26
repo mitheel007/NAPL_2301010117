@@ -1,0 +1,170 @@
+14.2
+________________________________________________________________________
+fun main() {
+
+    // 1. Nullable and Non-nullable Variables
+    var name: String = "Mitheel"
+    var nickname: String? = null
+
+    println("Non-nullable String: $name")
+    println("Nullable String: $nickname")
+
+    // name = null  // Compile-time error
+    nickname = "Mithu"
+    println("Updated Nickname: $nickname")
+
+
+    // 2. Safe Call Operator (?.)
+    var city: String? = "Gurugram"
+
+    println("City length: ${city?.length}")
+
+    city = null
+    println("City length: ${city?.length}")
+
+
+    // 3. Elvis Operator (?:)
+    var username: String? = null
+
+    val displayName = username ?: "Guest"
+
+    println("Display Name: $displayName")
+
+
+    // 4. Not-null Assertion Operator (!!)
+    var address: String? = null
+
+    try {
+        println("Address length: ${address!!.length}")
+    } catch (e: NullPointerException) {
+        println("Exception caught: ${e.message}")
+    }
+
+    println("Program executed successfully.")
+}
+_______________________________________________________________________________________
+
+14.1
+________________________________________________________________________
+fun main() {
+
+    // LIST
+    println("----- LIST -----")
+
+    val readOnlyList = listOf(10, 20, 30)
+    println("Read-only List: $readOnlyList")
+    println("Contains 20: ${readOnlyList.contains(20)}")
+    println("Get element: ${readOnlyList[1]}")
+
+    val mutableList = mutableListOf(10, 20, 30)
+    mutableList.add(40)
+    mutableList.remove(20)
+    println("Mutable List: $mutableList")
+
+
+    // SET
+    println("\n----- SET -----")
+
+    val readOnlySet = setOf(10, 20, 30)
+    println("Read-only Set: $readOnlySet")
+    println("Contains 20: ${readOnlySet.contains(20)}")
+
+    val mutableSet = mutableSetOf(10, 20, 30)
+    mutableSet.add(40)
+    mutableSet.remove(20)
+    println("Mutable Set: $mutableSet")
+
+
+    // MAP
+    println("\n----- MAP -----")
+
+    val readOnlyMap = mapOf(
+        1 to "Prem",
+        2 to "Rahul",
+        3 to "Aman"
+    )
+
+    println("Read-only Map: $readOnlyMap")
+    println("Get value: ${readOnlyMap[1]}")
+    println("Contains key 2: ${readOnlyMap.containsKey(2)}")
+
+    val mutableMap = mutableMapOf(
+        1 to "Prem",
+        2 to "Rahul"
+    )
+
+    mutableMap[3] = "Aman"
+    mutableMap.remove(2)
+
+    println("Mutable Map: $mutableMap")
+}
+__________________________________________________________________________________
+fun main() {
+
+    val numbers = listOf(1, 2, 3, 4, 5)
+
+    println("Original List: $numbers")
+
+    // map(): Doubles every number
+    val mapped = numbers.map { it * 2 }
+    println("After map(): $mapped")
+
+    // filter(): Selects even numbers
+    val filtered = numbers.filter { it % 2 == 0 }
+    println("After filter(): $filtered")
+
+    // reduce(): Calculates sum of elements
+    val reduced = numbers.reduce { a, b -> a + b }
+    println("After reduce(): $reduced")
+}
+_______________________________________________________________________________________
+data class Student(
+    val name: String,
+    val percentage: Double,
+    val department: String
+)
+
+fun main() {
+
+    val students = listOf(
+        Student("Prem", 85.5, "CSE"),
+        Student("Rahul", 72.0, "IT"),
+        Student("Aman", 91.0, "CSE"),
+        Student("Karan", 78.5, "IT"),
+        Student("Riya", 95.0, "CSE")
+    )
+
+    // Sort students by percentage (descending)
+    val sortedStudents = students.sortedByDescending {
+        it.percentage
+    }
+
+    println("----- SORTED STUDENTS -----")
+
+    sortedStudents.forEach {
+        println("${it.name} - ${it.percentage}%")
+    }
+
+    // Group students by department
+    val groupedStudents = students.groupBy {
+        it.department
+    }
+
+    println("\n----- GROUPED STUDENTS -----")
+
+    groupedStudents.forEach { (department, studentList) ->
+        println("$department:")
+        studentList.forEach {
+            println("  ${it.name} - ${it.percentage}%")
+        }
+    }
+}
+__________________________________________________________
+
+
+
+
+
+
+
+
